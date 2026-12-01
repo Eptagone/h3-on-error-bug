@@ -5,7 +5,7 @@ const errorHandler: Parameters<typeof onError>[0] = (error, event) => {
     const instance = `${event.req.method} ${event.url.href}${event.url.search}`;
     if (error.status === 404) {
         const details = {
-            status: 404,
+            status: error.status,
             title: "Not found",
             detail: "The specified resource was not found",
             instance,
@@ -19,7 +19,7 @@ const errorHandler: Parameters<typeof onError>[0] = (error, event) => {
         });
     } else if (error.status === 400) {
         const details = {
-            status: 404,
+            status: error.status,
             title: "Bad request",
             instance,
             detail: z.prettifyError(error.data as any),
