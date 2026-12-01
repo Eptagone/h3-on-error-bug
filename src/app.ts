@@ -1,0 +1,47 @@
+import { H3, onError } from "h3";
+
+const errorHandler: Parameters<typeof onError>[0] = (error, event) => {
+    const instance = `${event.req.method} ${event.url.href}${event.url.search}`;
+    if (error.status === 404) {
+        const details = {
+            status: 404,
+            title: "Not found",
+            detail: "The specified resource was not found",
+            instance,
+        };
+
+        return Response.json(details, {
+            status: details.status,
+            headers: {
+                "Content-Type": "application/problem+json; charset=utf-8",
+            },
+        });
+    }
+
+    const details = {
+        status: error.status,
+        title: error.statusText,
+        detail: "Failed to process request",
+        instance,
+    };
+
+    return Response.json(details, {
+        status: details.status,
+        headers: {
+            "Content-Type": "application/problem+json; charset=utf-8",
+        },
+    });
+};
+
+const app = new H3({
+    // Uncommenting this works
+    // onError: errorHandler,
+});
+
+app.use(onError(errorHandler));
+
+app.get("/", () => {
+    return Response.json({ message: "Hello world" });
+});
+
+export default app;

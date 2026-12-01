@@ -1,0 +1,7 @@
+allowBuilds:
+  protobufjs: false
+permissions:
+  esbuild:
+    build: false
+  tsdown:
+    skills: false

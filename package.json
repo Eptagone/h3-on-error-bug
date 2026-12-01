@@ -1,0 +1,37 @@
+{
+  "name": "h3-on-error-bug",
+  "description": "Reproduction repo",
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "lint": "oxlint",
+    "dev": "tsx --watch src/index.ts",
+    "build": "tsdown",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "h3": "^2.0.8"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/node": "^26.6.11",
+    "eslint-plugin-tsdoc": "^0.5.4",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "tsdown": "^0.23.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.23.0"
+}

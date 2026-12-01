@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch",
+      "command": "./node_modules/.bin/tsx --watch dist/index.mjs",
+      "request": "launch",
+      "type": "node-terminal",
+      "env": {
+        "NODE_OPTIONS": "--inspect"
+      }
+    }
+  ]
+}
